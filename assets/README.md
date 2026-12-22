@@ -1,0 +1,1 @@
+Place the cropped reference image here with the exact filename `LUM0-circuit-diagram.jpg`. The root README already embeds it once using that path.
