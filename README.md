@@ -1,52 +1,62 @@
 # LUM0
 
-A Bluetooth-controlled smart-light project built around an ESP32 development board and a single-channel relay module.
+**Light. Under Control.**
 
-LUM0 is intended to let an Android phone switch a connected light ON and OFF over Bluetooth.
+LUM0 is a Bluetooth-controlled smart-light project. An Android app sends commands to an ESP32, which controls a single-channel relay module.
 
 ## Circuit diagram
 
-![LUM0 circuit diagram](assets/LUM0-circuit-diagram.jpg)
+The project owner will add the final circuit image here:
 
-## Components shown
+![LUM0 circuit diagram](assets/LUM0-circuit-diagram.png)
 
-- ESP32-C3-DevKitC-02 development board (the exact board named in the supplied diagram)
-- Single-channel relay module
-- AC light bulb / load
-- AC supply symbol
+## Hardware target
 
-## Connections represented in the supplied drawing
+The firmware in this repository targets the **original ESP32 / ESP32-WROOM development board** and uses Bluetooth Classic SPP.
 
-The diagram labels the relay control terminals as **VCC**, **SIG**, and **GND**, and shows the relay module beside an ESP32-C3-DevKitC-02 pinout.
+- ESP32 relay-control signal: **GPIO23**
+- Bluetooth device name: **LUM0**
+- Relay logic: **active-HIGH**, matching the behavior tested on this relay module
+- Relay commands: `ON`, `OFF`, and `STATUS`
 
-**Important pinout correction:** this is an ESP32-C3 board, not the original ESP32 Classic. The ESP32-C3 does not have GPIO23. In the supplied drawing, the long SIG trace appears to meet a pad labelled GND rather than a GPIO. Therefore, the drawing is preserved as the supplied project reference, but its control wiring must not be treated as a verified working pin map.
+> **Board mismatch to resolve in the diagram:** the currently shared drawing labels the board as **ESP32-C3-DevKitC-02**. That is not the same chip as the original ESP32 target used by this firmware. ESP32-C3 does not support Bluetooth Classic SPP and does not have GPIO23. The diagram must be updated to show the actual original ESP32 board and its pinout before it is treated as the project's wiring reference.
 
-Before building, identify the exact relay module and board revision, then verify every low-voltage connection against their manufacturer pinout documents. Do not infer a GPIO from the wire's visual route.
+## Repository layout
 
-## Project status
+```
+LUM0/
+├── firmware/
+│   └── esp32-classic/
+│       └── LUM0.ino
+└── assets/
+    └── LUM0-circuit-diagram.png   # add the final diagram here
+```
 
-- [x] Initial circuit concept documented
-- [x] Reference diagram added
-- [ ] Verify exact relay-module model and terminal labels
-- [ ] Confirm the correct ESP32-C3 GPIO for the relay signal
-- [ ] Complete and test the Android Bluetooth controller
-- [ ] Validate the complete design
+## Firmware
 
-## Firmware / app protocol
+Open `firmware/esp32-classic/LUM0.ino` in the Arduino IDE.
 
-Planned Bluetooth commands:
+Select an original ESP32 board target (not ESP32-C3). The sketch starts a Bluetooth Classic SPP device named **LUM0** and listens for newline-terminated commands.
 
-- `ON` — request light ON
-- `OFF` — request light OFF
-- `STATUS` — request the current state
+### Bluetooth protocol
 
-Planned responses:
+| Command | ESP32 response | Action |
+|---|---|---|
+| `ON` | `LIGHT:ON` | Request light ON |
+| `OFF` | `LIGHT:OFF` | Request light OFF |
+| `STATUS` | `LIGHT:ON` or `LIGHT:OFF` | Report the last commanded state |
 
-- `LIGHT:ON`
-- `LIGHT:OFF`
+The Android app is planned in MIT App Inventor and should connect to the paired **LUM0** Bluetooth device using Bluetooth Classic SPP.
 
-The ESP32 Bluetooth device name and Android app name are **LUM0**.
+## Status
 
-## Notes
+- [x] ESP32 Classic firmware added
+- [x] Bluetooth device name set to LUM0
+- [x] ON / OFF / STATUS command handling
+- [ ] Add final circuit diagram
+- [ ] Build the MIT App Inventor Android app
+- [ ] Test app-to-device communication
 
-This repository documents the project and its current reference drawing. The AC load section is not a construction-ready mains wiring instruction. Have any mains-side design, wiring, enclosure, and testing handled and checked by a qualified electrician.
+## Scope
+
+This repository documents the low-voltage controller and its software. The AC mains/load portion is not a construction-ready wiring guide; mains-side design and installation must be completed and checked by a qualified electrician.
