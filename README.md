@@ -1,6 +1,5 @@
 # LUM0
 
-**Light. Under Control.**
 
 LUM0 is a Bluetooth-controlled smart-light project. An Android app sends commands to an ESP32, which controls a single-channel relay module.
 
@@ -8,7 +7,7 @@ LUM0 is a Bluetooth-controlled smart-light project. An Android app sends command
 
 The project owner will add the final circuit image here:
 
-![LUM0 circuit diagram](assets/LUM0-circuit-diagram.png)
+<img width="1400" height="960" alt="LUM0-circuit-diagram" src="https://github.com/user-attachments/assets/11b7c61a-09a3-477f-9a5f-71255e69915c" />
 
 ## Hardware target
 
